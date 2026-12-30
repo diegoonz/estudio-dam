@@ -1,0 +1,40 @@
+{
+  "url": "http://127.0.0.1:8790/",
+  "intervalo_minutos": 5,
+  "avisos_horas_antes": [
+    24,
+    2
+  ],
+  "aviso_apagado": {
+    "activo": true,
+    "desde": "14:05"
+  },
+  "puerto_instancia": 48767,
+  "timeout_segundos": 15,
+  "modulos": [
+    "AD",
+    "DI",
+    "PSP",
+    "PMDM",
+    "SGE",
+    "IPPE",
+    "BigData",
+    "Sostenibilidad",
+    "Otros"
+  ],
+  "tipos": [
+    "tarea",
+    "entrega",
+    "examen",
+    "apunte",
+    "evento",
+    "ejercicio"
+  ],
+  "servidor": {
+    "arrancar": true,
+    "carpeta_app": "..\\app",
+    "python": "",
+    "puerto": 8790,
+    "espera_segundos": 20
+  }
+}

@@ -1,0 +1,44 @@
+/* Explorador (Buscar): jerarquía del disco y recursos por materia. Va en la capa «vistas» de styles.css. */
+@layer vistas {
+  /* la caja de búsqueda sube sin JS: el orden visual lo da `order` */
+  #vista-buscar { display: flex; flex-direction: column; }
+  #vista-buscar > * { min-width: 0; }
+  .biblioteca-cab { order: 0; margin: var(--e2) 0 var(--e4); }
+  .biblioteca-cab h1 { font-size: clamp(var(--t24), 3vw, var(--t36)); margin-bottom: var(--e2); }
+  #vista-buscar > #form { order: 1; margin-bottom: var(--e2); }
+  #vista-buscar > #resumen { order: 2; }
+  .biblioteca-migas { order: 3; display: flex; align-items: center; flex-wrap: wrap; gap: var(--e2) var(--e3); margin-bottom: var(--e5); min-height: var(--control-peq); }
+  .biblioteca-migas > span { color: var(--tenue); }
+  .biblioteca-migas .btn-texto { padding: var(--e1) 0; }
+  .biblioteca-rejilla { order: 4; display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: var(--e5); margin-bottom: var(--e6); }
+  #vista-buscar > #resultados { order: 5; }
+  /* con resultados a la vista, las carpetas sobran */
+  #vista-buscar:has(#resultados > li) #biblioteca-carpetas { display: none; }
+
+  .biblioteca-carpeta, .biblioteca-ficha { min-width: 0; background: var(--panel); border: 1px solid var(--linea-dura); border-radius: var(--r-0); box-shadow: var(--sombra-dura); transition: var(--t-tecla); }
+  @media (hover: hover) { .biblioteca-carpeta:hover, .biblioteca-ficha:hover { transform: translate(calc(var(--desp) * -1), calc(var(--desp) * -1)); box-shadow: var(--sombra-dura-h); } }
+  .biblioteca-carpeta { display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; grid-template-rows: auto auto; align-content: center; gap: var(--e1) var(--e4); min-height: 96px; padding: var(--e4); text-align: left; }
+  .biblioteca-carpeta > svg:first-child { grid-row: 1 / 3; align-self: center; width: 44px; height: 44px; padding: 10px; color: var(--acento-texto); background: var(--panel2); border: 1px solid var(--linea-dura); }
+  .biblioteca-carpeta > svg:last-child { grid-column: 3; grid-row: 1 / 3; align-self: center; color: var(--tenue); }
+  .biblioteca-carpeta .ayuda { grid-column: 2; }
+  .biblioteca-nombre { font-weight: var(--peso-fuerte); overflow-wrap: anywhere; line-height: 1.3; }
+  .biblioteca-ficha { overflow: hidden; }
+  .biblioteca-archivo { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--e1) var(--e4); min-height: 96px; padding: var(--e4); text-decoration: none; color: var(--texto); }
+  .biblioteca-formato { grid-row: 1 / 3; align-self: start; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--panel3); border: 1px solid var(--linea-dura); color: var(--texto); font: var(--peso-fuerte) var(--t12)/1 var(--mono); }
+  .biblioteca-archivo .ayuda { grid-column: 2; }
+  .biblioteca-en-cuaderno { display: inline-block; margin: 0 var(--e4) var(--e4); font-size: var(--t14); }
+  .biblioteca-busqueda-enlace { display: inline-block; margin-bottom: var(--e2); font-size: var(--t18); font-weight: var(--peso-fuerte); line-height: var(--a-ajustada); color: var(--texto); text-decoration: none; }
+  .biblioteca-busqueda-enlace:hover { text-decoration: underline; text-decoration-color: var(--acento-texto); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  /* caja y resultados */
+  #q { min-height: 48px; padding: 0 var(--e5); font-size: var(--t16); border: 1px solid var(--linea-dura); border-radius: var(--r-pildora); box-shadow: var(--sombra-dura); margin-top: var(--e2); }
+  .resultados { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  li.resultado { padding: var(--e4) 0; border-bottom: 1px solid var(--linea); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e1) var(--e3); font-size: var(--t12); color: var(--tenue); }
+  .meta .modulo { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; font-weight: var(--peso-fuerte); color: var(--texto); background: var(--panel2); border: 1px solid var(--linea-control); border-radius: var(--r-s); }
+  .meta .ruta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; font-family: var(--mono); }
+  .titulo { margin-top: var(--e1); font-size: var(--t18); font-weight: var(--peso-fuerte); }
+  .resultado .titulo a { color: var(--texto); text-decoration: none; }
+  .resultado .titulo a:hover { text-decoration: underline; text-decoration-color: var(--acento-texto); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .fragmento { margin: var(--e2) 0 0; font-size: var(--t14); line-height: var(--a-texto); overflow-wrap: anywhere; white-space: pre-wrap; }
+}
